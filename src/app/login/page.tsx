@@ -8,7 +8,7 @@ import { useAuth } from '@/lib/auth-context';
 import { isRetryableError } from '@/lib/api';
 import { useAuthTransition } from '@/lib/transition-context';
 import { prefetchDashboard } from '@/lib/prefetchDashboard';
-import { Loader2, Mail, Lock } from 'lucide-react';
+import { Loader2, Mail, Lock, Info } from 'lucide-react';
 import { AuthLayout } from '@/components/auth/AuthLayout';
 import { SocialButtons } from '@/components/auth/SocialButtons';
 import { loginSchema, type LoginInput } from '@/lib/validations';
@@ -85,7 +85,15 @@ export default function LoginPage() {
           </Link>
         </div>
 
-        <h1 className="text-2xl font-bold tracking-tight">Welcome Back</h1>
+        <h1 className="text-2xl font-bold tracking-tight inline-flex items-center gap-2">
+          Welcome Back
+          <span className="relative group">
+            <Info className="w-4 h-4 text-dark-500 hover:text-primary cursor-pointer transition-colors" />
+            <span className="absolute left-1/2 -translate-x-1/2 top-full mt-2 px-3 py-2 bg-dark-700 border border-dark-600 rounded-lg text-xs text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 shadow-lg">
+              Demo: admin@example.com / password123
+            </span>
+          </span>
+        </h1>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
